@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة فترة الإشعار في الإمارات: آخر يوم عمل (مجانية)</title>
+<meta name="description" content="حاسبة مجانية لفترة الإشعار في الإمارات. أدخل تاريخ الإشعار ومدته لمعرفة آخر يوم عمل.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/ar-notice-period.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-gratuity/ar-notice-period.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-gratuity/notice-period-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"كم مدة الإشعار في الإمارات؟","acceptedAnswer":{"@type":"Answer","text":"بين 30 و90 يومًا حسب ما ينص عليه عقد العمل."}},{"@type":"Question","name":"هل يمكنني ترك العمل دون إكمال فترة الإشعار؟","acceptedAnswer":{"@type":"Answer","text":"فقط باتفاق الطرفين أو إذا أعفاك صاحب العمل. وإلا فقد تلتزم بتعويض، فراجع عقدك وتحدث مع الموارد البشرية."}},{"@type":"Question","name":"هل تشمل فترة الإشعار العطلات الأسبوعية؟","acceptedAnswer":{"@type":"Answer","text":"نعم، فهي تُحسب بالأيام التقويمية."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="ar.html">حاسبة نهاية الخدمة</a><a class="lang" href="notice-period-calculator.html">English</a></div></header>
+<main class="wrap">
+<h1>حاسبة فترة الإشعار في الإمارات</h1>
+<p class="lead">اعرف آخر يوم عمل لك انطلاقًا من تاريخ تقديم الإشعار أو استلامه.</p>
+<form id="f" class="card" novalidate>
+  <label for="date">تاريخ تقديم الإشعار</label><input id="date" name="date" type="date">
+  <label for="len">مدة الإشعار (بالأيام)</label>
+  <input id="len" name="len" type="number" min="1" max="90" step="1" inputmode="numeric" value="30">
+  <button type="submit">احسب</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>تقدير فقط.</strong> مبني على القواعد العامة للمرسوم بقانون اتحادي رقم 33 لسنة 2021 لموظفي القطاع الخاص في البر الرئيسي. قد تختلف القواعد في المناطق الحرة (مركز دبي المالي وسوق أبوظبي) وحسب العقد. يُرجى التأكد من صاحب العمل أو وزارة الموارد البشرية والتوطين.</div>
+<h2>قواعد فترة الإشعار في الإمارات</h2>
+<ul>
+<li>يجب تقديم الإشعار كتابيًا.</li>
+<li>مدة الإشعار 30 يومًا على الأقل و90 يومًا كحد أقصى حسب ما يتفق عليه في العقد.</li>
+<li>تُحسب المدة بالأيام التقويمية.</li>
+<li>إذا طلب صاحب العمل مغادرتك مبكرًا فعادةً يدفع لك أجر الأيام المتبقية. راجع عقدك.</li>
+</ul>
+<h2>مثال</h2>
+<p>إذا قُدّم الإشعار في 1 مارس بمدة 30 يومًا فآخر يوم عمل هو <strong>31 مارس</strong>.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>كم مدة الإشعار في الإمارات؟</summary><p>بين 30 و90 يومًا حسب ما ينص عليه عقد العمل.</p></details>
+<details><summary>هل يمكنني ترك العمل دون إكمال فترة الإشعار؟</summary><p>فقط باتفاق الطرفين أو إذا أعفاك صاحب العمل. وإلا فقد تلتزم بتعويض، فراجع عقدك وتحدث مع الموارد البشرية.</p></details>
+<details><summary>هل تشمل فترة الإشعار العطلات الأسبوعية؟</summary><p>نعم، فهي تُحسب بالأيام التقويمية.</p></details>
+<h2>حاسبات أخرى</h2>
+<ul>
+<li><a href="ar.html">حاسبة مكافأة نهاية الخدمة</a></li>
+<li><a href="ar-final-settlement.html">حاسبة المستحقات النهائية</a></li>
+<li><a href="ar-annual-leave.html">حاسبة الإجازة السنوية وبدل الإجازة</a></li>
+<li><a href="ar-notice-period.html">حاسبة فترة الإشعار</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© حاسبة نهاية الخدمة · <a href="privacy.html">الخصوصية</a> · ليست استشارة قانونية.</div></footer>
+<script src="calc.js"></script>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" درهم";}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var d=new Date(f.date.value+"T00:00:00Z"),n=parseInt(f.len.value,10);
+if(isNaN(d)||!(n>0))return fail("يرجى إدخال تاريخ الإشعار ومدته بالأيام.");
+var last=new Date(d.getTime()+n*86400000);
+var opts={weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"UTC",numberingSystem:"latn"};
+var warn=n<30||n>90?'<p>تتراوح فترة الإشعار عادةً بين 30 و90 يومًا حسب ما ينص عليه العقد.</p>':"";
+show('<div>آخر يوم عمل لك</div><div class="big">'+last.toLocaleDateString("ar-AE",opts)+'</div><table><tr><td>تاريخ الإشعار</td><td>'+d.toLocaleDateString("ar-AE",opts)+'</td></tr><tr><td>مدة الإشعار</td><td>'+n+' يومًا تقويميًا</td></tr></table>'+warn);
+});
+})();
+</script>
+</body>
+</html>

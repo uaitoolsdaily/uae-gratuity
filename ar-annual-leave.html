@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الإجازة السنوية وبدل الإجازة في الإمارات (مجانية)</title>
+<meta name="description" content="حاسبة مجانية للإجازة السنوية في الإمارات. اعرف عدد أيام إجازتك المستحقة والمبلغ المستحق عن الإجازة غير المستخدمة عند ترك العمل.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/ar-annual-leave.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-gratuity/ar-annual-leave.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-gratuity/annual-leave-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تُحسب العطلات الأسبوعية ضمن الإجازة السنوية؟","acceptedAnswer":{"@type":"Answer","text":"تُحسب الإجازة السنوية بالأيام التقويمية، فتدخل العطلات الأسبوعية والرسمية الواقعة ضمن فترة الإجازة في الـ30 يومًا."}},{"@type":"Question","name":"هل أستحق بدل الإجازة غير المستخدمة إذا استقلت؟","acceptedAnswer":{"@type":"Answer","text":"نعم. الإجازة غير المستخدمة جزء من مستحقاتك النهائية عند انتهاء الخدمة سواء استقلت أو أُنهيت خدمتك."}},{"@type":"Question","name":"هل يُحسب بدل الإجازة على الراتب الأساسي أم الإجمالي؟","acceptedAnswer":{"@type":"Answer","text":"تعتمد هذه الحاسبة الراتب الأساسي. قد يمنح عقدك أكثر من ذلك، فراجع صاحب العمل."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="ar.html">حاسبة نهاية الخدمة</a><a class="lang" href="annual-leave-calculator.html">English</a></div></header>
+<main class="wrap">
+<h1>حاسبة الإجازة السنوية وبدل الإجازة في الإمارات</h1>
+<p class="lead">اعرف كم يومًا من الإجازة استحققت وما الذي يدين لك به صاحب العمل عن الإجازة غير المستخدمة.</p>
+<form id="f" class="card" novalidate>
+  <label for="basic">الراتب الأساسي الشهري (درهم)</label>
+  <input id="basic" name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 6000">
+  <div class="row">
+    <div><label for="start">تاريخ الالتحاق</label><input id="start" name="start" type="date"></div>
+    <div><label for="end">آخر يوم عمل</label><input id="end" name="end" type="date"></div>
+  </div>
+  <label for="taken">أيام الإجازة التي أخذتها (اختياري)</label>
+  <input id="taken" name="taken" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <button type="submit">احسب</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>تقدير فقط.</strong> مبني على القواعد العامة للمرسوم بقانون اتحادي رقم 33 لسنة 2021 لموظفي القطاع الخاص في البر الرئيسي. قد تختلف القواعد في المناطق الحرة (مركز دبي المالي وسوق أبوظبي) وحسب العقد. يُرجى التأكد من صاحب العمل أو وزارة الموارد البشرية والتوطين.</div>
+<h2>كيف تعمل الإجازة السنوية في الإمارات</h2>
+<ul>
+<li><strong>أقل من 6 أشهر:</strong> لا توجد إجازة سنوية مدفوعة بعد.</li>
+<li><strong>من 6 أشهر إلى سنة:</strong> يومان عن كل شهر عمل.</li>
+<li><strong>سنة فأكثر:</strong> 30 يومًا تقويميًا في السنة.</li>
+<li><strong>الإجازة غير المستخدمة:</strong> تُدفع عند انتهاء الخدمة. تعتمد الحاسبة الأجر اليومي الأساسي (الراتب الأساسي ÷ 30).</li>
+</ul>
+<h2>مثال</h2>
+<p>راتب أساسي 6,000 درهم، 18 شهرًا خدمة، وأُخذ 20 يومًا إجازة. الإجازة المستحقة نحو 45 يومًا والرصيد نحو 25 يومًا والأجر اليومي 200 درهم، فيكون المبلغ نحو <strong>5,000 درهم</strong>.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>هل تُحسب العطلات الأسبوعية ضمن الإجازة السنوية؟</summary><p>تُحسب الإجازة السنوية بالأيام التقويمية، فتدخل العطلات الأسبوعية والرسمية الواقعة ضمن فترة الإجازة في الـ30 يومًا.</p></details>
+<details><summary>هل أستحق بدل الإجازة غير المستخدمة إذا استقلت؟</summary><p>نعم. الإجازة غير المستخدمة جزء من مستحقاتك النهائية عند انتهاء الخدمة سواء استقلت أو أُنهيت خدمتك.</p></details>
+<details><summary>هل يُحسب بدل الإجازة على الراتب الأساسي أم الإجمالي؟</summary><p>تعتمد هذه الحاسبة الراتب الأساسي. قد يمنح عقدك أكثر من ذلك، فراجع صاحب العمل.</p></details>
+<h2>حاسبات أخرى</h2>
+<ul>
+<li><a href="ar.html">حاسبة مكافأة نهاية الخدمة</a></li>
+<li><a href="ar-final-settlement.html">حاسبة المستحقات النهائية</a></li>
+<li><a href="ar-annual-leave.html">حاسبة الإجازة السنوية وبدل الإجازة</a></li>
+<li><a href="ar-notice-period.html">حاسبة فترة الإشعار</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© حاسبة نهاية الخدمة · <a href="privacy.html">الخصوصية</a> · ليست استشارة قانونية.</div></footer>
+<script src="calc.js"></script>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" درهم";}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var b=parseFloat(f.basic.value),s=new Date(f.start.value+"T00:00:00Z"),en=new Date(f.end.value+"T00:00:00Z"),t=parseFloat(f.taken.value)||0;
+if(!(b>0)||isNaN(s)||isNaN(en)||en<s)return fail("يرجى إدخال راتب أساسي صحيح وتواريخ صحيحة.");
+var days=Math.round((en-s)/86400000)+1,months=days/30.4167,earned=0,rule;
+if(months<6){earned=0;rule="أقل من 6 أشهر خدمة: لا يوجد استحقاق لإجازة سنوية.";}
+else if(days<365){earned=months*2;rule="من 6 أشهر إلى سنة: يومان عن كل شهر.";}
+else{earned=days/365*30;rule="سنة فأكثر: 30 يومًا تقويميًا في السنة (بالتناسب).";}
+var bal=Math.max(earned-t,0),daily=b/30,pay=bal*daily;
+show('<div>المبلغ المستحق عن الإجازة</div><div class="big">'+money(pay)+'</div><table>'+
+'<tr><td>مدة الخدمة</td><td>'+num(days)+' يومًا ('+num(months)+' شهرًا)</td></tr>'+
+'<tr><td>الإجازة المستحقة</td><td>'+num(earned)+' يومًا</td></tr>'+
+'<tr><td>الإجازة المأخوذة</td><td>'+num(t)+' يومًا</td></tr>'+
+'<tr><td>رصيد الإجازة غير المستخدم</td><td>'+num(bal)+' يومًا</td></tr>'+
+'<tr><td>الأجر اليومي (الأساسي ÷ 30)</td><td>'+money(daily)+'</td></tr></table><p>'+rule+'</p>');
+});
+})();
+</script>
+</body>
+</html>

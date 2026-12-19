@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة المستحقات النهائية في الإمارات (مكافأة + إجازة + راتب)</title>
+<meta name="description" content="حاسبة مجانية للمستحقات النهائية في الإمارات. اجمع مكافأة نهاية الخدمة وبدل الإجازة والراتب المتأخر وبدل الإشعار في نتيجة واحدة.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/ar-final-settlement.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-gratuity/ar-final-settlement.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-gratuity/final-settlement-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل تخضع مكافأة نهاية الخدمة للضريبة في الإمارات؟","acceptedAnswer":{"@type":"Answer","text":"لا. لا توجد ضريبة دخل شخصي في الإمارات على المكافأة أو الراتب."}},{"@type":"Question","name":"ماذا لو تأخر صاحب العمل في دفع المستحقات؟","acceptedAnswer":{"@type":"Answer","text":"يمكنك تقديم شكوى لدى وزارة الموارد البشرية والتوطين. احتفظ بعقدك وقسائم الراتب وخطاب الاستقالة أو إنهاء الخدمة."}},{"@type":"Question","name":"هل تشمل التسوية تذاكر السفر؟","acceptedAnswer":{"@type":"Answer","text":"فقط إذا نص عقدك على ذلك. لا تشمل هذه الحاسبة التذاكر أو أي مزايا أخرى في العقد."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="ar.html">حاسبة نهاية الخدمة</a><a class="lang" href="final-settlement-calculator.html">English</a></div></header>
+<main class="wrap">
+<h1>حاسبة المستحقات النهائية في الإمارات</h1>
+<p class="lead">اجمع كل ما تستحقه عند ترك العمل: مكافأة نهاية الخدمة وبدل الإجازة والراتب المتأخر وبدل الإشعار.</p>
+<form id="f" class="card" novalidate>
+  <label for="basic">الراتب الأساسي الشهري (درهم)</label>
+  <input id="basic" name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 8000">
+  <label for="total">إجمالي الراتب الشهري مع البدلات (درهم)</label>
+  <input id="total" name="total" type="number" min="0" step="any" inputmode="decimal" placeholder="مثال: 11000">
+  <div class="row">
+    <div><label for="start">تاريخ الالتحاق</label><input id="start" name="start" type="date"></div>
+    <div><label for="end">آخر يوم عمل</label><input id="end" name="end" type="date"></div>
+  </div>
+  <label for="leave">أيام الإجازة السنوية غير المستخدمة</label>
+  <input id="leave" name="leave" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <label for="pending">أيام الراتب غير المدفوعة (مثل أيام هذا الشهر)</label>
+  <input id="pending" name="pending" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <label for="notice">أيام الإشعار المدفوعة بدلًا من العمل (اختياري)</label>
+  <input id="notice" name="notice" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <button type="submit">احسب</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>تقدير فقط.</strong> مبني على القواعد العامة للمرسوم بقانون اتحادي رقم 33 لسنة 2021 لموظفي القطاع الخاص في البر الرئيسي. قد تختلف القواعد في المناطق الحرة (مركز دبي المالي وسوق أبوظبي) وحسب العقد. يُرجى التأكد من صاحب العمل أو وزارة الموارد البشرية والتوطين.</div>
+<h2>ماذا تشمل المستحقات النهائية؟</h2>
+<ul>
+<li><strong>مكافأة نهاية الخدمة:</strong> 21 يومًا من الراتب الأساسي عن كل سنة من أول 5 سنوات، ثم 30 يومًا، بحد أقصى أجر سنتين. تشترط سنة خدمة على الأقل.</li>
+<li><strong>الإجازة السنوية غير المستخدمة:</strong> تُحسب بالأجر اليومي الأساسي (الأساسي ÷ 30).</li>
+<li><strong>الراتب المتأخر:</strong> أيام غير مدفوعة بالأجر اليومي الكامل (الإجمالي ÷ 30).</li>
+<li><strong>بدل الإشعار:</strong> إذا أنهى صاحب العمل فترة الإشعار مبكرًا فعادةً تُدفع الأيام المتبقية بالأجر اليومي الكامل.</li>
+</ul>
+<h2>متى تُدفع؟</h2>
+<p>تُسدَّد المستحقات النهائية عادةً خلال 14 يومًا من انتهاء العقد. راجع الموارد البشرية واحتفظ بنسخة من كشف التسوية.</p>
+<h2>أسئلة شائعة</h2>
+<details><summary>هل تخضع مكافأة نهاية الخدمة للضريبة في الإمارات؟</summary><p>لا. لا توجد ضريبة دخل شخصي في الإمارات على المكافأة أو الراتب.</p></details>
+<details><summary>ماذا لو تأخر صاحب العمل في دفع المستحقات؟</summary><p>يمكنك تقديم شكوى لدى وزارة الموارد البشرية والتوطين. احتفظ بعقدك وقسائم الراتب وخطاب الاستقالة أو إنهاء الخدمة.</p></details>
+<details><summary>هل تشمل التسوية تذاكر السفر؟</summary><p>فقط إذا نص عقدك على ذلك. لا تشمل هذه الحاسبة التذاكر أو أي مزايا أخرى في العقد.</p></details>
+<h2>حاسبات أخرى</h2>
+<ul>
+<li><a href="ar.html">حاسبة مكافأة نهاية الخدمة</a></li>
+<li><a href="ar-final-settlement.html">حاسبة المستحقات النهائية</a></li>
+<li><a href="ar-annual-leave.html">حاسبة الإجازة السنوية وبدل الإجازة</a></li>
+<li><a href="ar-notice-period.html">حاسبة فترة الإشعار</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© حاسبة نهاية الخدمة · <a href="privacy.html">الخصوصية</a> · ليست استشارة قانونية.</div></footer>
+<script src="calc.js"></script>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" درهم";}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var b=parseFloat(f.basic.value),tt=parseFloat(f.total.value)||b,lv=parseFloat(f.leave.value)||0,pd=parseFloat(f.pending.value)||0,nd=parseFloat(f.notice.value)||0;
+var g=calcGratuity(b,f.start.value,f.end.value,0);
+if(!g)return fail("يرجى إدخال راتب أساسي صحيح وتواريخ صحيحة.");
+var leavePay=lv*b/30,salaryPay=pd*tt/30,noticePay=nd*tt/30,total=g.amount+leavePay+salaryPay+noticePay;
+show('<div>المستحقات النهائية التقديرية</div><div class="big">'+money(total)+'</div><table>'+
+'<tr><td>مكافأة نهاية الخدمة ('+num(g.years)+' سنة)</td><td>'+money(g.amount)+'</td></tr>'+
+'<tr><td>الإجازة غير المستخدمة ('+num(lv)+' يومًا)</td><td>'+money(leavePay)+'</td></tr>'+
+'<tr><td>الراتب المتأخر ('+num(pd)+' يومًا)</td><td>'+money(salaryPay)+'</td></tr>'+
+'<tr><td>بدل الإشعار ('+num(nd)+' يومًا)</td><td>'+money(noticePay)+'</td></tr></table>'+
+(g.eligible?'':'<p>المكافأة صفر لأن مدة الخدمة أقل من سنة.</p>')+(g.capped?'<p>تم تطبيق الحد الأقصى للمكافأة وهو أجر سنتين من الراتب الأساسي.</p>':''));
+});
+})();
+</script>
+</body>
+</html>
