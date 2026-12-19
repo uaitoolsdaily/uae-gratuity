@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Final Settlement Calculator (Gratuity + Leave + Salary)</title>
+<meta name="description" content="Free UAE final settlement calculator. Add up your gratuity, unused leave, pending salary and notice pay in one result.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/final-settlement-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is end of service gratuity taxed in the UAE?","acceptedAnswer":{"@type":"Answer","text":"No. There is no personal income tax in the UAE on gratuity or salary."}},{"@type":"Question","name":"What if my employer delays the final settlement?","acceptedAnswer":{"@type":"Answer","text":"You can raise a complaint with MoHRE. Keep your contract, payslips and resignation or termination letter."}},{"@type":"Question","name":"Does the settlement include air tickets?","acceptedAnswer":{"@type":"Answer","text":"Only if your contract says so. This calculator does not include tickets or other contract benefits."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Gratuity Calculator</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Final Settlement Calculator</h1>
+<p class="lead">Add up everything you are owed when you leave: gratuity, unused leave, pending salary and notice pay.</p>
+<form id="f" class="card" novalidate>
+  <label for="basic">Basic monthly salary (AED)</label>
+  <input id="basic" name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 8000">
+  <label for="total">Total monthly salary including allowances (AED)</label>
+  <input id="total" name="total" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 11000">
+  <div class="row">
+    <div><label for="start">Joining date</label><input id="start" name="start" type="date"></div>
+    <div><label for="end">Last working day</label><input id="end" name="end" type="date"></div>
+  </div>
+  <label for="leave">Unused annual leave days</label>
+  <input id="leave" name="leave" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <label for="pending">Unpaid salary days (e.g. days worked this month)</label>
+  <input id="pending" name="pending" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <label for="notice">Notice days to be paid in lieu (optional)</label>
+  <input id="notice" name="notice" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> Based on the standard rules of UAE Federal Decree-Law No. 33 of 2021 for private-sector employees on the mainland. Free zones (DIFC, ADGM) and individual contracts can differ. Confirm with your employer or MoHRE.</div>
+<h2>What is in a final settlement?</h2>
+<ul>
+<li><strong>End of service gratuity:</strong> 21 days of basic salary per year for the first 5 years, 30 days after, capped at 2 years of basic salary. Needs at least 1 year of service.</li>
+<li><strong>Unused annual leave:</strong> paid at the basic daily wage (basic ÷ 30).</li>
+<li><strong>Pending salary:</strong> unpaid days at your full daily wage (total salary ÷ 30).</li>
+<li><strong>Notice pay:</strong> if the employer ends your notice early, remaining notice days are normally paid at the full daily wage.</li>
+</ul>
+<h2>When is it paid?</h2>
+<p>Final dues are generally payable within 14 days of the end of the contract. Check with HR and keep a copy of your settlement statement.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is end of service gratuity taxed in the UAE?</summary><p>No. There is no personal income tax in the UAE on gratuity or salary.</p></details>
+<details><summary>What if my employer delays the final settlement?</summary><p>You can raise a complaint with MoHRE. Keep your contract, payslips and resignation or termination letter.</p></details>
+<details><summary>Does the settlement include air tickets?</summary><p>Only if your contract says so. This calculator does not include tickets or other contract benefits.</p></details>
+<h2>More UAE calculators</h2>
+<ul>
+<li><a href="./">End of service gratuity calculator</a></li>
+<li><a href="final-settlement-calculator.html">Final settlement calculator</a></li>
+<li><a href="annual-leave-calculator.html">Annual leave and leave encashment calculator</a></li>
+<li><a href="notice-period-calculator.html">Notice period calculator</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© UAE Gratuity Calculator · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script src="calc.js"></script>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var b=parseFloat(f.basic.value),tt=parseFloat(f.total.value)||b,lv=parseFloat(f.leave.value)||0,pd=parseFloat(f.pending.value)||0,nd=parseFloat(f.notice.value)||0;
+var g=calcGratuity(b,f.start.value,f.end.value,0);
+if(!g)return fail("Please enter a valid basic salary and dates.");
+var leavePay=lv*b/30,salaryPay=pd*tt/30,noticePay=nd*tt/30,total=g.amount+leavePay+salaryPay+noticePay;
+show('<div>Estimated final settlement</div><div class="big">'+money(total)+'</div><table>'+
+'<tr><td>End of service gratuity ('+num(g.years)+' years)</td><td>'+money(g.amount)+'</td></tr>'+
+'<tr><td>Unused leave ('+num(lv)+' days)</td><td>'+money(leavePay)+'</td></tr>'+
+'<tr><td>Pending salary ('+num(pd)+' days)</td><td>'+money(salaryPay)+'</td></tr>'+
+'<tr><td>Notice pay ('+num(nd)+' days)</td><td>'+money(noticePay)+'</td></tr></table>'+
+(g.eligible?'':'<p>Gratuity is zero because service is under 1 year.</p>')+(g.capped?'<p>Gratuity was capped at 2 years of basic salary.</p>':''));
+});
+})();
+</script>
+</body>
+</html>

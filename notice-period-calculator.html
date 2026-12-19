@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Notice Period Calculator: Last Working Day (Free)</title>
+<meta name="description" content="Free UAE notice period calculator. Enter the date you give notice and your notice length to see your last working day.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/notice-period-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long is the notice period in the UAE?","acceptedAnswer":{"@type":"Answer","text":"Between 30 and 90 days, depending on what your employment contract says."}},{"@type":"Question","name":"Can I leave without serving notice?","acceptedAnswer":{"@type":"Answer","text":"Only if both sides agree or the employer waives it. Otherwise you may owe compensation, so check your contract and speak to HR."}},{"@type":"Question","name":"Does the notice period include weekends?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is counted in calendar days."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Gratuity Calculator</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Notice Period Calculator</h1>
+<p class="lead">Work out your last working day from the date you give or receive notice.</p>
+<form id="f" class="card" novalidate>
+  <label for="date">Date notice is given</label><input id="date" name="date" type="date">
+  <label for="len">Notice period (days)</label>
+  <input id="len" name="len" type="number" min="1" max="90" step="1" inputmode="numeric" value="30">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> Based on the standard rules of UAE Federal Decree-Law No. 33 of 2021 for private-sector employees on the mainland. Free zones (DIFC, ADGM) and individual contracts can differ. Confirm with your employer or MoHRE.</div>
+<h2>UAE notice period rules</h2>
+<ul>
+<li>Notice must be given in writing.</li>
+<li>The notice period is at least 30 days and no more than 90 days, as agreed in the contract.</li>
+<li>Notice is counted in calendar days.</li>
+<li>If the employer asks you to leave early, they usually pay you for the remaining notice days. Check your contract.</li>
+</ul>
+<h2>Example</h2>
+<p>If notice is given on 1 March with a 30-day notice period, the last working day is <strong>31 March</strong>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How long is the notice period in the UAE?</summary><p>Between 30 and 90 days, depending on what your employment contract says.</p></details>
+<details><summary>Can I leave without serving notice?</summary><p>Only if both sides agree or the employer waives it. Otherwise you may owe compensation, so check your contract and speak to HR.</p></details>
+<details><summary>Does the notice period include weekends?</summary><p>Yes. It is counted in calendar days.</p></details>
+<h2>More UAE calculators</h2>
+<ul>
+<li><a href="./">End of service gratuity calculator</a></li>
+<li><a href="final-settlement-calculator.html">Final settlement calculator</a></li>
+<li><a href="annual-leave-calculator.html">Annual leave and leave encashment calculator</a></li>
+<li><a href="notice-period-calculator.html">Notice period calculator</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© UAE Gratuity Calculator · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script src="calc.js"></script>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var d=new Date(f.date.value+"T00:00:00Z"),n=parseInt(f.len.value,10);
+if(isNaN(d)||!(n>0))return fail("Please enter the notice date and a notice period in days.");
+var last=new Date(d.getTime()+n*86400000);
+var opts={weekday:"long",year:"numeric",month:"long",day:"numeric",timeZone:"UTC"};
+var warn=n<30||n>90?'<p>Under the UAE Labour Law the notice period is normally between 30 and 90 days, as set in your contract.</p>':"";
+show('<div>Your last working day</div><div class="big">'+last.toLocaleDateString("en-GB",opts)+'</div><table><tr><td>Notice given</td><td>'+d.toLocaleDateString("en-GB",opts)+'</td></tr><tr><td>Notice length</td><td>'+n+' calendar days</td></tr></table>'+warn);
+});
+})();
+</script>
+</body>
+</html>

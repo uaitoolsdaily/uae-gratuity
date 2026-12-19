@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Annual Leave & Leave Encashment Calculator (Free)</title>
+<meta name="description" content="Free UAE annual leave calculator. Work out your leave days earned and the amount owed for unused leave when you leave your job.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/annual-leave-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are weekends counted in annual leave?","acceptedAnswer":{"@type":"Answer","text":"Annual leave is counted in calendar days, so weekends and public holidays that fall inside the leave period are included in the 30 days."}},{"@type":"Question","name":"Is unused leave paid when I resign?","acceptedAnswer":{"@type":"Answer","text":"Yes. Unused annual leave is part of your final dues when employment ends, whether you resign or are terminated."}},{"@type":"Question","name":"Is leave pay based on basic or total salary?","acceptedAnswer":{"@type":"Answer","text":"This calculator uses basic salary. Your contract may give more, so check it with your employer."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Gratuity Calculator</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Annual Leave and Leave Encashment Calculator</h1>
+<p class="lead">Find out how many leave days you have earned and what your employer owes you for unused leave.</p>
+<form id="f" class="card" novalidate>
+  <label for="basic">Basic monthly salary (AED)</label>
+  <input id="basic" name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 8000">
+  <div class="row">
+    <div><label for="start">Joining date</label><input id="start" name="start" type="date"></div>
+    <div><label for="end">Last working day</label><input id="end" name="end" type="date"></div>
+  </div>
+  <label for="taken">Leave days already taken (optional)</label>
+  <input id="taken" name="taken" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> Based on the standard rules of UAE Federal Decree-Law No. 33 of 2021 for private-sector employees on the mainland. Free zones (DIFC, ADGM) and individual contracts can differ. Confirm with your employer or MoHRE.</div>
+<h2>How UAE annual leave works</h2>
+<ul>
+<li><strong>Under 6 months:</strong> no paid annual leave yet.</li>
+<li><strong>6 months to 1 year:</strong> 2 days for each month worked.</li>
+<li><strong>1 year or more:</strong> 30 calendar days per year.</li>
+<li><strong>Unused leave:</strong> when employment ends, unused leave is paid out. This calculator uses the basic daily wage (basic salary ÷ 30).</li>
+</ul>
+<h2>Example</h2>
+<p>Basic salary AED 6,000, 18 months of service, 20 days of leave taken. Leave earned is about 45 days, balance = 25 days, daily rate = AED 200, so the payout is about <strong>AED 5,000</strong>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Are weekends counted in annual leave?</summary><p>Annual leave is counted in calendar days, so weekends and public holidays that fall inside the leave period are included in the 30 days.</p></details>
+<details><summary>Is unused leave paid when I resign?</summary><p>Yes. Unused annual leave is part of your final dues when employment ends, whether you resign or are terminated.</p></details>
+<details><summary>Is leave pay based on basic or total salary?</summary><p>This calculator uses basic salary. Your contract may give more, so check it with your employer.</p></details>
+<h2>More UAE calculators</h2>
+<ul>
+<li><a href="./">End of service gratuity calculator</a></li>
+<li><a href="final-settlement-calculator.html">Final settlement calculator</a></li>
+<li><a href="annual-leave-calculator.html">Annual leave and leave encashment calculator</a></li>
+<li><a href="notice-period-calculator.html">Notice period calculator</a></li>
+</ul>
+</main>
+<footer><div class="wrap">© UAE Gratuity Calculator · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script src="calc.js"></script>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var b=parseFloat(f.basic.value),s=new Date(f.start.value+"T00:00:00Z"),en=new Date(f.end.value+"T00:00:00Z"),t=parseFloat(f.taken.value)||0;
+if(!(b>0)||isNaN(s)||isNaN(en)||en<s)return fail("Please enter a valid basic salary and dates.");
+var days=Math.round((en-s)/86400000)+1,months=days/30.4167,earned=0,rule;
+if(months<6){earned=0;rule="Under 6 months of service: no annual leave entitlement.";}
+else if(days<365){earned=months*2;rule="6 months to 1 year of service: 2 days per month.";}
+else{earned=days/365*30;rule="1 year or more: 30 calendar days per year (pro-rated).";}
+var bal=Math.max(earned-t,0),daily=b/30,pay=bal*daily;
+show('<div>Leave payout due</div><div class="big">'+money(pay)+'</div><table>'+
+'<tr><td>Service</td><td>'+num(days)+' days ('+num(months)+' months)</td></tr>'+
+'<tr><td>Leave earned</td><td>'+num(earned)+' days</td></tr>'+
+'<tr><td>Leave taken</td><td>'+num(t)+' days</td></tr>'+
+'<tr><td>Unused leave balance</td><td>'+num(bal)+' days</td></tr>'+
+'<tr><td>Daily rate (basic ÷ 30)</td><td>'+money(daily)+'</td></tr></table><p>'+rule+'</p>');
+});
+})();
+</script>
+</body>
+</html>
