@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE End of Service Gratuity Calculator 2027 (Free, Updated)</title>
+<meta name="description" content="Free UAE end-of-service gratuity calculator. Enter your basic salary and join/leave dates to see your gratuity under UAE Labour Law (Decree-Law 33 of 2021).">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-gratuity/">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-gratuity/ar.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is end of service gratuity calculated in the UAE?","acceptedAnswer":{"@type":"Answer","text":"21 days of basic salary for each of the first 5 years and 30 days for each year after that, based on a daily wage of basic salary divided by 30, capped at 2 years of basic salary."}},
+{"@type":"Question","name":"Is gratuity based on basic salary or total salary?","acceptedAnswer":{"@type":"Answer","text":"Basic salary only. Allowances such as housing and transport are not included."}},
+{"@type":"Question","name":"Do I get gratuity if I resign?","acceptedAnswer":{"@type":"Answer","text":"Under the current law, eligible employees with at least 1 year of service are entitled to gratuity whether they resign or are terminated."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Gratuity Calculator</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE End of Service Gratuity Calculator</h1>
+<p class="lead">Estimate your end-of-service gratuity under UAE Labour Law (Federal Decree-Law No. 33 of 2021). Free, private: nothing you type leaves your device.</p>
+
+<form id="f" class="card" novalidate>
+  <label for="basic">Basic monthly salary (AED)</label>
+  <input id="basic" name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 8000" required>
+  <div class="row">
+    <div><label for="start">Joining date</label><input id="start" name="start" type="date" required></div>
+    <div><label for="end">Last working day</label><input id="end" name="end" type="date" required></div>
+  </div>
+  <label for="unpaid">Unpaid leave days during service (optional)</label>
+  <input id="unpaid" name="unpaid" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+  <button type="submit">Calculate gratuity</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad" id="ad-slot-1"><!-- Ad unit goes here after AdSense approval --></div>
+
+<div class="note"><strong>Estimate only.</strong> This tool follows the standard formula for private-sector employees on the UAE mainland. Free zones such as DIFC and ADGM, and employers using an approved savings scheme, may follow different rules. Confirm with your employer or the Ministry of Human Resources and Emiratisation (MoHRE).</div>
+
+<h2>How UAE gratuity is calculated</h2>
+<ul>
+  <li><strong>Eligibility:</strong> at least 1 year of continuous service.</li>
+  <li><strong>First 5 years:</strong> 21 days of basic salary for each year.</li>
+  <li><strong>After 5 years:</strong> 30 days of basic salary for each additional year.</li>
+  <li><strong>Daily wage:</strong> basic monthly salary ÷ 30.</li>
+  <li><strong>Partial years:</strong> counted proportionally.</li>
+  <li><strong>Cap:</strong> the total cannot exceed 2 years of basic salary.</li>
+  <li><strong>Unpaid leave:</strong> those days are not counted as service.</li>
+</ul>
+
+<h2>Example</h2>
+<p>Basic salary AED 10,000 and 7 years of service. Daily wage = 10,000 ÷ 30 = AED 333.33. Days owed = (5 × 21) + (2 × 30) = 165 days. Gratuity = 165 × 333.33 = <strong>AED 55,000</strong>.</p>
+
+<h2>Frequently asked questions</h2>
+<details><summary>Is gratuity based on basic or total salary?</summary><p>Basic salary only. Housing, transport and other allowances are not included.</p></details>
+<details><summary>Do I get gratuity if I resign?</summary><p>Under the current law, an employee with at least 1 year of service is entitled to gratuity whether they resign or are terminated.</p></details>
+<details><summary>When must the employer pay it?</summary><p>Final dues, including gratuity, are generally payable within 14 days of the end of the contract.</p></details>
+<details><summary>Is there a maximum amount?</summary><p>Yes. Gratuity cannot exceed the equivalent of 2 years of basic salary.</p></details>
+</main>
+<footer><div class="wrap">© UAE Gratuity Calculator · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script src="calc.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
