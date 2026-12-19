@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Gratuity After 1 year of Service: How Much? (Calculator)</title>
+<meta name="description" content="How much end of service gratuity do you get after 1 year in the UAE? Formula, a salary table and a free calculator.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-gratuity/gratuity-after-1-years.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-gratuity/gratuity-after-1-years.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-gratuity/ar-gratuity-after-1-years.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much gratuity do I get after 1 year in the UAE?","acceptedAnswer":{"@type":"Answer","text":"1 × 21 days = 21 days of basic pay. For a basic salary of AED 10,000 that is AED 7,000.00."}},{"@type":"Question","name":"Is gratuity based on basic or total salary?","acceptedAnswer":{"@type":"Answer","text":"On basic salary only. Allowances are not included in the standard calculation."}},{"@type":"Question","name":"Do I get gratuity if I resign?","acceptedAnswer":{"@type":"Answer","text":"Generally yes, if you completed at least 1 year of service. Check your contract and MoHRE guidance for your case."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Gratuity Calculator</a><a class="lang" href="ar-gratuity-after-1-years.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Gratuity After 1 year of Service</h1>
+<p class="lead">See how much end of service gratuity you receive after 1 year with the same employer. Enter your basic salary for an exact figure.</p>
+<form id="f" class="card" novalidate>
+  <label for="basic">Basic monthly salary (AED)</label>
+  <input id="basic" name="basic" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 10000">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Estimate only.</strong> Based on UAE Federal Decree-Law No. 33 of 2021 for private-sector mainland employees, using basic salary only. Confirm with your employer or MoHRE.</div>
+<h2>The calculation</h2>
+<p>For 1 year of service the gratuity is <strong>1 × 21 days = 21 days of basic pay</strong>. One day of basic pay is basic salary ÷ 30.</p>
+<h2>Gratuity after 1 year by basic salary</h2>
+<div class="tbl"><table><tr><th>Basic monthly salary (AED)</th><th>Gratuity (AED)</th></tr><tr><td>3,000</td><td>2,100.00</td></tr><tr><td>5,000</td><td>3,500.00</td></tr><tr><td>8,000</td><td>5,600.00</td></tr><tr><td>10,000</td><td>7,000.00</td></tr><tr><td>15,000</td><td>10,500.00</td></tr><tr><td>20,000</td><td>14,000.00</td></tr><tr><td>30,000</td><td>21,000.00</td></tr></table></div>
+<p>Example: with a basic salary of AED 10,000, gratuity after 1 year is <strong>AED 7,000.00</strong>.</p>
+<p>Only the basic salary counts. Housing, transport and other allowances are not included. Periods of unpaid leave are not counted as service.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How much gratuity do I get after 1 year in the UAE?</summary><p>1 × 21 days = 21 days of basic pay. For a basic salary of AED 10,000 that is AED 7,000.00.</p></details>
+<details><summary>Is gratuity based on basic or total salary?</summary><p>On basic salary only. Allowances are not included in the standard calculation.</p></details>
+<details><summary>Do I get gratuity if I resign?</summary><p>Generally yes, if you completed at least 1 year of service. Check your contract and MoHRE guidance for your case.</p></details>
+<h2>More UAE calculators</h2><ul><li><a href="./">End of service gratuity calculator</a></li><li><a href="gratuity-by-years.html">Gratuity table by years of service</a></li><li><a href="final-settlement-calculator.html">Final settlement calculator</a></li><li><a href="annual-leave-calculator.html">Annual leave calculator</a></li><li><a href="notice-period-calculator.html">Notice period calculator</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Gratuity Calculator · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var b=parseFloat(f.basic.value);
+if(!(b>0)){err.textContent="Please enter a valid basic salary.";err.style.display="block";out.style.display="none";return;}
+var a=Math.min(b/30*21,24*b);err.style.display="none";
+out.innerHTML='<div>Gratuity after 1 year</div><div class="big">'+money(a)+'</div><p>Days of basic pay: 21 (daily rate = '+money(b/30)+')</p>';out.style.display="block";
+});
+})();
+</script>
+<script src="affiliates.js"></script>
+</body>
+</html>

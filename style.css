@@ -29,3 +29,6 @@ footer{margin-top:40px;padding:24px 0;border-top:1px solid var(--line);color:var
 footer a{color:var(--mute)}
 ul{padding-inline-start:22px}
 .err{color:#b3261e;margin-top:10px;display:none}
+.tbl table{width:100%;border-collapse:collapse;margin:10px 0}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid #e3ebe6;text-align:start}
+.tbl th{background:#f1f6f3}
